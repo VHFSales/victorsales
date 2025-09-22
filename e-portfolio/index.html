@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victor Hugo F. A. Sales — Engenharia de Materiais, Plasma & Adesão</title>
+    <meta name="description" content="Portfolio de Victor Hugo F. A. Sales. Materiais, plasma, adesão e prototipagem com resultados mensuráveis. Projetos, publicações e contato.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0F172A;
+            --secondary: #2563EB;
+            --accent: #06B6D4;
+            --light-gray: #F8FAFC;
+            --medium-gray: #64748B;
+            --text: #1E293B;
+            --success: #10B981;
+            --warning: #F59E0B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Audio Player Styles */
+        .audio-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 10px 20px;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--accent);
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .audio-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 5px;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .audio-btn:hover {
+            background-color: var(--light-gray);
+        }
+
+        .audio-info {
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        main {
+            margin-top: 80px;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-alt {
+            background: var(--light-gray);
+        }
+
+        h1, h2 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 6rem 0;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .highlight-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .highlight-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-card a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .pillar-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .about-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .family-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .family-photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .family-photo {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            aspect-ratio: 1;
+        }
+
+        .family-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .family-photo:hover img {
+            transform: scale(1.05);
+        }
+
+        .nobel-section {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            padding: 3rem 0;
+            margin: 2rem 0;
+            border-radius: 20px;
+        }
+
+        .nobel-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nobel-photo {
+            text-align: center;
+        }
+
+        .nobel-photo img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .nobel-text {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--secondary);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .timeline-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item .period {
+            color: var(--medium-gray);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-item li {
+            padding: 0.25rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-item li:before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .project-detail {
+            margin: 1rem 0;
+        }
+
+        .project-detail strong {
+            color: var(--secondary);
+        }
+
+        .theory-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .theory-card {
+            background: white;
+            color: var(--text);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            max-width: 800px;
+            margin: 2rem auto;
+            text-align: left;
+        }
+
+        .theory-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .theory-highlight {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .movies-section {
+            background: var(--light-gray);
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .movie-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 4px solid var(--warning);
+        }
+
+        .movie-card h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .skill-category h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-section {
+            text-align: center;
+            background: var(--light-gray);
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* PDF Embed Hidden */
+        .pdf-container {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-section {
+                grid-template-columns: 1fr;
+            }
+
+            .nobel-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .audio-player {
+                bottom: 10px;
+                right: 10px;
+                padding: 8px 15px;
+            }
+
+            .footer-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+
+        /* Print styles */
+        @media print {
+            .audio-player, .cta-buttons, .contact-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="smooth-scroll">
+    <!-- Audio Player -->
+    <div class="audio-player">
+        <div class="audio-controls">
+            <button class="audio-btn" id="playPauseBtn">▶️</button>
+            <button class="audio-btn" id="muteBtn">🔊</button>
+        </div>
+        <div class="audio-info">Música de fundo</div>
+        <audio id="backgroundMusic" loop>
+            <source src="musica-de-fundo.mp3" type="audio/mpeg">
+            Seu navegador não suporta o elemento de áudio.
+        </audio>
+    </div>
+
+    <!-- PDF Container (Hidden) -->
+    <div class="pdf-container">
+        <embed id="curriculoPDF" src="data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCgoyIDAgb2JqCjw8Ci9UeXBlIC9QYWdlcwovS2lkcyBbMyAwIFJdCi9Db3VudCAxCj4+CmVuZG9iagoKMyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDIgMCBSCi9NZWRpYUJveCBbMCAwIDU5NSA4NDJdCi9Db250ZW50cyA0IDAgUgovUmVzb3VyY2VzIDw8Ci9Gb250IDw8Ci9GMS4wIDUgMCBSCj4+Cj4+Cj4+CmVuZG9iagoKNCAwIG9iago8PAovTGVuZ3RoIDEwMDAKPj4Kc3RyZWFtCkJUCi9GMS4wIDEyIFRmCjUwIDc4MCBUZApWaWN0b3IgSHVnbyBGLiBBLiBTYWxlcwpFVApCVAovRjEuMCAxMCBUZgo1MCA3NTAgVGQKRW5nZW5oZWlybyBRdcOtbWljbyB8IE1lc3RyYW5kbyBlbSBFbmdlbmhhcmlhIGRlIE1hdGVyaWFpcwpFVApCVAovRjEuMCAxMCBUZgo1MCA3MjAgVGQKU8OjbyBKb3PDqSBkb3MgQ2FtcG9zLCBTUCB8IHZoZl9zYWxlc0Bob3RtYWlsLmNvbQpFVApCVAovRjEuMCAxMCBUZgo1MCA2OTAgVGQKT1JDSUQ6IDAwMDktMDAwOS05OTQxLTYwMDkKRVQKQlQKL0YxLjAgMTQgVGYKNTAgNjYwIFRkClJFU1VNTyBQUk9GSVNTSU9OQUwKRVQKQlQKL0YxLjAgMTAgVGYKNTAgNjMwIFRkCkVuZ2VuaGVpcm8gUXXDrW1pY28gY29tIDgrIGFub3MgZGUgZXhwZXJpw6puY2lhIGVtIHBlc3F1aXNhIGFwbGljYWRhLCBlc3BlY2lhbGl6YWRvCmVtIHRyYXRhbWVudG9zIGRlIHN1cGVyZsOtY2llIHBvciBwbGFzbWEsIGFkZXPDo28gZGUgcmV2ZXN0aW1lbnRvcyBlIGNhcmFjdGVyaXphw6fDo28KZGUgbWF0ZXJpYWlzLiBNZXN0cmFkbyBlbSBhbmRhbWVudG8gZW0gRW5nZW5oYXJpYSBkZSBNYXRlcmlhaXMgKFVOSUZFU1ApLgpFVApCVAovRjEuMCAxNCBUZgo1MCA1ODAgVGQKRk9STUFPIEFDQURNTULEKEVUCKJSB3JtYUNvbWJhdCZDbGFzcztNaW5lcnZhClJldGlua286IjstYWJvdGhfU2hwKFUuMW4wLjBdCnN0cmVhbQplbmRvYmoKCjUgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUxCi9CYXNlRm9udCAvSGVsdmV0aWNhCj4+CmVuZG9iagoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAowMDAwMDAwMjczIDAwMDAwIG4gCjAwMDAwMDExMjcgMDAwMDAgbiAKdHJhaWxlcgo8PAovU2l6ZSA2Ci9Sb290IDEgMCBSCj4+CnN0YXJ0eHJlZgoxMTk0CiUlRU9G" type="application/pdf" width="800" height="600">
+    </div>
+
+    <header>
+        <nav class="container">
+            <div class="logo">Victor Hugo F. A. Sales</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#formacao">Formação</a></li>
+                <li><a href="#experiencia">Experiência</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#teoria">Teoria do Tempo</a></li>
+                <li><a href="#publicacoes">Publicações</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#filmes">Inspirações</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- INÍCIO / HERO -->
+        <section id="inicio" class="hero">
+            <div class="container">
+                <h1>Engenharia de Materiais • Plasma • Adesão & Revestimentos</h1>
+                <p class="subtitle">Pesquisa aplicada, prototipagem e comunicação técnica clara com pensamento inovador e interdisciplinar.</p>
+                
+                <div class="cta-buttons">
+                    <a href="#" id="downloadCV" class="btn btn-primary">Baixar Currículo</a>
+                    <a href="#contato" class="btn btn-secondary">Fale comigo</a>
+                </div>
+
+                <div class="highlights">
+                    <div class="highlight-card">
+                        <h3>Formação</h3>
+                        <p>Mestrado em Engenharia de Materiais — UNIFESP</p>
+                        <small><a href="#formacao">Ver mais</a></small>
+                    </div>
+                    <div class="highlight-card">
+                        <h3>Experiência</h3>
+                        <p>Bolsista EMBRAPII — Pesquisa aplicada</p>
+                        <small><a href="#experiencia">Ver mais</a></small>
+                    </div>
+                    <div class="highlight-card">
+                        <h3>Publicações</h3>
+                        <p>SLAP 2024 + Teoria original sobre tempo</p>
+                        <small><a href="#publicacoes">Ver mais</a></small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- O QUE EU FAÇO -->
+        <section class="section-alt">
+            <div class="container">
+                <h2>O que eu faço</h2>
+                <p>Atuo no desenvolvimento e melhoria de superfícies e materiais, com foco em tratamentos a plasma, adesão, revestimentos e confiabilidade. Conecto laboratório, fábrica e comunicação técnica para entregar resultados mensuráveis, sempre buscando abordagens inovadoras e interdisciplinares.</p>
+                
+                <div class="pillars">
+                    <div class="pillar-card">
+                        <h3>Plasma aplicado</h3>
+                        <p>Tratamento de superfície, ativação e adesão em polímeros aeronáuticos e substratos lignocelulósicos.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <h3>Adesão & Revestimentos</h3>
+                        <p>Seleção de adesivos, primers, tintas UV e caracterização por goniometria e AFM.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <h3>Pesquisa Interdisciplinar</h3>
+                        <p>Integração entre engenharia, física quântica, fenomenologia e filosofia da ciência.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE MIM -->
+        <section id="sobre">
+            <div class="container">
+                <h2>Sobre mim</h2>
+                <div class="about-section">
+                    <div>
+                        <p>Sou um profissional orientado a resultados, com satisfação em transformar desafios de materiais e superfícies em soluções simples e replicáveis. Possuo uma forma de pensar estruturada, criativa e não convencional, resultado da minha vivência pessoal e do diagnóstico de autismo na vida adulta.</p>
+                        
+                        <p>Essa condição ampliou minha capacidade de foco profundo, hiperatenção a detalhes, pensamento sistemático e resolução de problemas complexos por caminhos não triviais. Acredito que grandes ideias nascem da observação atenta de pequenas diferenças, e que a ciência avança quando se questiona o óbvio.</p>
+                        
+                        <p>Busco constantemente conectar campos do saber: engenharia, física, filosofia, psicologia e epistemologia, promovendo uma abordagem verdadeiramente interdisciplinar. Defendo uma ciência acessível e dialogável, sem abrir mão da profundidade conceitual e do compromisso com a verdade.</p>
+
+                        <!-- Seção Nobel -->
+                        <div class="nobel-section">
+                            <div class="nobel-content">
+                                <div class="nobel-photo">
+                                    <img src="foto-nobel-macmillan.jpg" alt="Victor Hugo com David MacMillan, Prêmio Nobel de Química 2021">
+                                </div>
+                                <div class="nobel-text">
+                                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Encontro com David MacMillan</h3>
+                                    <p>Durante um encontro memorável, tive a oportunidade de conhecer David MacMillan, <strong>Prêmio Nobel de Química 2021</strong> pelo desenvolvimento da <strong>organocatálise assimétrica</strong> - uma ferramenta elegante para construção molecular que revolucionou a síntese química.</p>
+                                    <p>Além de sua contribuição revolucionária à química, ele me ensinou uma lição que transcende laboratórios:</p>
+                                    <blockquote style="font-style: italic; color: var(--secondary); margin: 1rem 0; padding: 1rem; background: var(--light-gray); border-left: 4px solid var(--accent);">
+                                        "Se você acredita em uma ideia, nunca desista dela, mesmo que outros não a valorizem, pois não existe verdade absoluta na ciência"
+                                    </blockquote>
+                                    <p>Essa sabedoria ressoa profundamente com minha jornada de desenvolver a teoria dos Pontos Relacionais de Presente - um lembrete de que a persistência intelectual e a coragem de explorar caminhos não convencionais são essenciais para o avanço científico.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="family-section">
+                        <h3 style="color: var(--secondary); margin-bottom: 1rem;">A Importância da Família</h3>
+                        
+                        <div class="family-photos">
+                            <div class="family-photo">
+                                <img src="foto-familia-1.jpg" alt="Momento familiar - bebê sorrindo">
+                            </div>
+                            <div class="family-photo">
+                                <img src="foto-familia-2.jpg" alt="Família reunida à mesa">
+                            </div>
+                            <div class="family-photo">
+                                <img src="foto-familia-3.jpg" alt="Criança brincando no parque">
+                            </div>
+                            <div class="family-photo">
+                                <img src="foto-familia-4.jpg" alt="Pai com duas crianças">
+                            </div>
+                        </div>
+
+                        <p>Fora do trabalho, minha maior motivação está em casa. É com minha família que recarrego as energias e lembro por que escolhi construir coisas que durem. A família é meu alicerce emocional e fonte de inspiração constante.</p>
+
+                        <p>Cada projeto que desenvolvo, cada teoria que formulo, cada desafio que supero carrega a motivação de contribuir para um mundo melhor não só para mim, mas para as pessoas que amo. A família me dá propósito e perspectiva, lembrando-me que a ciência deve servir à humanidade.</p>
+                        
+                        <p style="font-style: italic; color: var(--medium-gray); margin-top: 1.5rem;">
+                            "A família é onde encontramos o verdadeiro sentido do nosso trabalho e a força para continuar inovando."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMAÇÃO -->
+        <section id="formacao" class="section-alt">
+            <div class="container">
+                <h2>Formação</h2>
+                
+                <div class="timeline-item">
+                    <h3>Mestrado em Engenharia e Ciência dos Materiais, UNIFESP — São José dos Campos</h3>
+                    <div class="period">Período: 2024–2026 (previsão conclusão novembro/2026)</div>
+                    <p><strong>Projeto:</strong> Modificação superficial de madeira de alta densidade por plasma atmosférico visando melhorar a adesão de revestimentos industriais</p>
+                    <p><strong>Ênfases:</strong> tratamentos de superfície, plasma frio, adesivos, substratos lignocelulósicos, caracterização físico-química</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>Bacharelado em Engenharia Química, UNIVAP — São José dos Campos</h3>
+                    <div class="period">Período: 2011–2016</div>
+                    <p><strong>Ênfases:</strong> operações unitárias, físico-química, polímeros, tratamento de resíduos, sustentabilidade</p>
+                    <p><strong>Iniciação Científica:</strong> plasma térmico, compostos bioativos, scaffolds de hidroxiapatita, terapia fotodinâmica</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Formações Complementares</h3>
+                    <div class="period">2014</div>
+                    <ul>
+                        <li>Química Avançada — Universidade de Kentucky (Coursera, com distinção)</li>
+                        <li>Físico-Química — Universidade de Michigan (Coursera, com distinção)</li>
+                        <li>Ciências Forenses — Universidade de Nanyang (Coursera, com distinção)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIÊNCIA -->
+        <section id="experiencia">
+            <div class="container">
+                <h2>Experiência</h2>
+                
+                <div class="timeline-item">
+                    <h3>Bolsista de Mestrado Acadêmico — Programa de Capacitação 4.0, EMBRAPII/UNIFESP</h3>
+                    <div class="period">Período: 2025–Atual</div>
+                    <ul>
+                        <li>Desenvolvo pesquisa aplicada em tratamento de superfícies naturais com plasma frio atmosférico para aplicação de revestimentos funcionais</li>
+                        <li>Conduzo análises de adesão, molhabilidade e interações interfaciais aplicando modelos termodinâmicos (OWRK) e ensaios ASTM D3359</li>
+                        <li>Estabeleço conexão direta com indústria através do modelo de inovação EMBRAPII</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>Técnico em Pesquisas — Projeto EMBRAPII + EMBRAER, UNIFESP</h3>
+                    <div class="period">Período: 2021–2024</div>
+                    <ul>
+                        <li>Aumentei a adesão de tinta UV inkjet em poliuretano aeronáutico em <strong>45%</strong> através de tratamento com plasma atmosférico tipo Jet</li>
+                        <li>Caracterizei superfícies por AFM, goniometria (OWRK) e apresentei resultados no SLAP 2024 como coautor</li>
+                        <li>Reduzi variabilidade de processo em <strong>30%</strong> padronizando protocolos de preparo e ensaio de superfícies</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Estagiário em Engenharia Química — CETESB</h3>
+                    <div class="period">Período: 2013–2014</div>
+                    <ul>
+                        <li>Apoiei fiscalização ambiental em indústrias químicas aplicando NBR 10004/2004 para classificação de resíduos</li>
+                        <li>Conduzi levantamentos de dados ambientais e análise de movimentação de resíduos perigosos</li>
+                        <li>Colaborei em auditorias técnicas com foco em sustentabilidade e conformidade regulatória</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETOS -->
+        <section id="projetos" class="section-alt">
+            <div class="container">
+                <h2>Projetos</h2>
+                
+                <div class="project-grid">
+                    <div class="project-card">
+                        <h3>Adesão de Tintas UV em Poliuretano Aeronáutico</h3>
+                        <div class="project-detail">
+                            <strong>Desafio:</strong> baixa aderência de tintas UV inkjet em revestimentos aeronáuticos.
+                        </div>
+                        <div class="project-detail">
+                            <strong>Solução:</strong> tratamento com plasma atmosférico tipo Jet + otimização de parâmetros.
+                        </div>
+                        <div class="project-detail">
+                            <strong>Resultado:</strong> ↑ adesão em <strong>45%</strong>, validação por ASTM D3359 e AFM.
+                        </div>
+                        <div class="project-detail">
+                            <strong>Parceria:</strong> UNIFESP, EMBRAPII, EMBRAER.
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <h3>Modificação Superficial de Madeira por Plasma</h3>
+                        <div class="project-detail">
+                            <strong>Desafio:</strong> melhorar adesão de revestimentos industriais em substratos lignocelulósicos.
+                        </div>
+                        <div class="project-detail">
+                            <strong>Solução:</strong> plasma frio atmosférico + caracterização por goniometria.
+                        </div>
+                        <div class="project-detail">
+                            <strong>Resultado:</strong> projeto de mestrado em andamento com aplicação sustentável.
+                        </div>
+                        <div class="project-detail">
+                            <strong>Foco:</strong> eucalipto <em>grandis</em>, adesivos estruturais.
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <h3>Inertização de Resíduos por Plasma Térmico</h3>
+                        <div class="project-detail">
+                            <strong>Desafio:</strong> tratamento sustentável de resíduos perigosos.
+                        </div>
+                        <div class="project-detail">
+                            <strong>Solução:</strong> plasma térmico para conversão em materiais inertes.
+                        </div>
+                        <div class="project-detail">
+                            <strong>Resultado:</strong> classificação NBR 10004: de classe I para classe 2B.
+                        </div>
+                        <div class="project-detail">
+                            <strong>Impacto:</strong> redução significativa do impacto ambiental.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEORIA DO TEMPO -->
+        <section id="teoria" class="theory-section">
+            <div class="container">
+                <h2 style="color: white;">Teoria Original: Pontos Relacionais de Presente (PRP)</h2>
+                <p style="color: rgba(255,255,255,0.9);">Uma contribuição inovadora à filosofia da mente e fenomenologia do tempo</p>
+                
+                <div class="theory-card">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">O Nascimento do Presente: Uma Teoria Criterial e Fenomenológica</h3>
+                    
+                    <p>Desenvolvi uma teoria fenomenológica original sobre como experienciamos o tempo, propondo que um novo presente nasce quando surge uma diferença que importa ao sujeito e que não é prontamente assimilável pela organização em curso da experiência.</p>
+                    
+                    <div class="theory-highlights">
+                        <div class="theory-highlight">
+                            <h4 style="color: var(--secondary);">Conceito Central</h4>
+                            <p>Pontos Relacionais de Presente (PRP) como unidades mínimas vividas com retenção e protenção</p>
+                        </div>
+                        <div class="theory-highlight">
+                            <h4 style="color: var(--secondary);">Critério de Nascimento</h4>
+                            <p>Saliência sem assimilação gera novo presente</p>
+                        </div>
+                        <div class="theory-highlight">
+                            <h4 style="color: var(--secondary);">Neutralidade</h4>
+                            <p>Modelo não-ontológico e não-neural</p>
+                        </div>
+                    </div>
+
+                    <p><strong>Diferencial da teoria:</strong> Explica simultaneamente continuidade e rupturas temporais, variações do "ritmo" sentido e efeitos de absorção e tédio, oferecendo uma alternativa aos modelos de presente "espesso" (James/Husserl) e discretismo de frequência fixa.</p>
+                    
+                    <p><strong>Aplicações:</strong> A teoria oferece critérios fenomenológicos neutros com previsões diferenciais para filosofia da mente, psicologia cognitiva e estudos da consciência temporal.</p>
+                    
+                    <div style="margin: 2rem 0; padding: 1rem; background: var(--light-gray); border-radius: 8px;">
+                        <p><em>"Se o presente nasce por diferença-que-importa, não há espessura a medir nem cadência a cronometrar — há critérios a explicitar."</em></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUBLICAÇÕES & PALESTRAS -->
+        <section id="publicacoes">
+            <div class="container">
+                <h2>Publicações & Palestras</h2>
+                
+                <div class="timeline-item">
+                    <h3>Artigo em Congresso Científico</h3>
+                    <p><strong>Sales, V. H. F. A., et al.</strong> <em>Enhancing UV Printer Ink Adhesion onto Aeronautical Polyurethane Coating Surface via Atmospheric Plasma Treatment.</em> XVIII Simpósio Latino-Americano de Polímeros (SLAP 2024), 2024.</p>
+                    <p><strong>Resumo:</strong> Estudo experimental sobre plasma atmosférico tipo Jet para modificar superfícies de poliuretano aeronáutico e melhorar adesão de tintas UV inkjet.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>Teoria Original</h3>
+                    <p><strong>Sales, V. H. F. A.</strong> <em>O Nascimento do Presente: Uma Teoria Criterial e Fenomenológica dos Pontos Relacionais de Presente.</em> Manuscrito em desenvolvimento, 2024.</p>
+                    <p><strong>Contribuição:</strong> Teoria fenomenológica inovadora sobre consciência temporal e experiência do presente.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Participações em Eventos</h3>
+                    <ul>
+                        <li><strong>CBPol — Congresso Brasileiro de Polímeros (2021)</strong> — Adesão, modificação de superfície e sustentabilidade</li>
+                        <li><strong>Simpósio Forense — Instituto Brasileiro de Pesquisas Étnicas e Biojurídicas (2014)</strong> — Interdisciplinaridade entre ciências</li>
+                        <li><strong>Workshops UNIFESP (2022-2025)</strong> — Plasma, engenharia de superfície e inovação</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- HABILIDADES & FERRAMENTAS -->
+        <section id="habilidades" class="section-alt">
+            <div class="container">
+                <h2>Habilidades & Ferramentas</h2>
+                
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Técnicas de Caracterização</h3>
+                        <p>AFM, goniometria (OWRK), MEV, ensaios de adesão ASTM D3359, tensiometria de contato, espectroscopia de absorção atômica.</p>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Plasma e Modificação Superficial</h3>
+                        <p>Operação de plasma atmosférico tipo Jet, tratamento de polímeros e lignocelulósicos, controle de parâmetros (potência, distância, tempo).</p>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Modelagem e Análise</h3>
+                        <p>Modelos termodinâmicos (OWRK), planejamento experimental, análise de energia superficial, interpretação física de resultados.</p>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Ferramentas Digitais</h3>
+                        <p>OriginLab, Microsoft Office (avançado), tratamento gráfico de dados científicos, relatórios técnicos.</p>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Pensamento Interdisciplinar</h3>
+                        <p>Integração entre engenharia, física quântica, fenomenologia, filosofia da ciência e psicologia cognitiva.</p>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>Comunicação e Idiomas</h3>
+                        <p>Inglês técnico avançado, tradução conceitual, comunicação científica clara, apresentações em congressos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FILMES INSPIRADORES -->
+        <section id="filmes" class="movies-section">
+            <div class="container">
+                <h2>Filmes que Mudaram Minha Vida</h2>
+                <p>Obras cinematográficas que moldaram minha visão de mundo, inspiraram minha jornada científica e reforçaram meus valores humanos:</p>
+                
+                <div class="movies-grid">
+                    <div class="movie-card">
+                        <h4>Patch Adams - O Amor é Contagioso</h4>
+                        <p>Me ensinou que a ciência deve ser humana e que o cuidado genuíno pelas pessoas é fundamental em qualquer área do conhecimento.</p>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <h4>Meu Mestre, Minha Vida</h4>
+                        <p>Mostrou-me a importância da educação transformadora e como um mentor pode inspirar gerações através do conhecimento compartilhado.</p>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <h4>Gênio Indomável</h4>
+                        <p>Refletiu minha própria jornada de autodescoberta intelectual e a importância de encontrar propósito no talento que possuímos.</p>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <h4>O Grande Debate</h4>
+                        <p>Inspirou-me a usar o poder das ideias para desafiar o status quo e defender causas justas através do diálogo e da argumentação sólida.</p>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; margin-top: 2rem; font-style: italic; color: var(--medium-gray);">
+                    "Estes filmes me lembraram que a verdadeira grandeza está em usar nossos dons para servir à humanidade e fazer a diferença no mundo."
+                </p>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contato" class="contact-section">
+            <div class="container">
+                <h2>Contato</h2>
+                <p>Vamos conversar sobre projetos, pesquisa aplicada, teorias inovadoras ou colaborações interdisciplinares.</p>
+                
+                <div class="contact-buttons">
+                    <a href="mailto:vhf_sales@hotmail.com" class="btn btn-primary">Enviar e-mail</a>
+                    <a href="#" class="btn btn-secondary">LinkedIn</a>
+                    <a href="https://orcid.org/0009-0009-9941-6009" class="btn btn-secondary" target="_blank">ORCID</a>
+                    <a href="#" class="btn btn-secondary">Agendar conversa</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-info">
+                <span>© 2024 Victor Hugo F. A. Sales. Todos os direitos reservados.</span>
+                <span>ORCID: 0009-0009-9941-6009</span>
+                <span>Última atualização: dezembro/2024</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Audio Player Functionality
+        const audio = document.getElementById('backgroundMusic');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const muteBtn = document.getElementById('muteBtn');
+        let isPlaying = false;
+        let isMuted = false;
+
+        playPauseBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                audio.pause();
+                playPauseBtn.textContent = '▶️';
+                isPlaying = false;
+            } else {
+                audio.play().catch(e => console.log('Audio autoplay prevented'));
+                playPauseBtn.textContent = '⏸️';
+                isPlaying = true;
+            }
+        });
+
+        muteBtn.addEventListener('click', function() {
+            if (isMuted) {
+                audio.muted = false;
+                muteBtn.textContent = '🔊';
+                isMuted = false;
+            } else {
+                audio.muted = true;
+                muteBtn.textContent = '🔇';
+                isMuted = true;
+            }
+        });
+
+        // Set initial volume
+        audio.volume = 0.3;
+
+        // CV Download Functionality
+        document.getElementById('downloadCV').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Create the CV HTML content
+            const cvContent = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - Victor Hugo F. A. Sales</title>
+    <style>
+        @page { margin: 1.5cm; size: A4; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 11pt; line-height: 1.4; color: #333; background: white; }
+        .header { text-align: center; border-bottom: 3px solid #2563EB; padding-bottom: 15px; margin-bottom: 20px; }
+        .name { font-size: 24pt; font-weight: bold; color: #0F172A; margin-bottom: 5px; }
+        .title { font-size: 14pt; color: #2563EB; margin-bottom: 8px; }
+        .contact { font-size: 10pt; color: #64748B; }
+        .section { margin-bottom: 18px; page-break-inside: avoid; }
+        .section-title { font-size: 14pt; font-weight: bold; color: #0F172A; border-bottom: 1px solid #2563EB; padding-bottom: 3px; margin-bottom: 10px; }
+        .item { margin-bottom: 12px; page-break-inside: avoid; }
+        .item-title { font-weight: bold; color: #0F172A; font-size: 11pt; }
+        .item-subtitle { color: #2563EB; font-weight: 500; margin-bottom: 3px; }
+        .item-period { color: #64748B; font-style: italic; font-size: 10pt; margin-bottom: 5px; }
+        .item-description { text-align: justify; margin-bottom: 5px; }
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
+        .skill-category { margin-bottom: 8px; }
+        .skill-title { font-weight: bold; color: #2563EB; margin-bottom: 3px; }
+        ul { margin-left: 15px; margin-top: 5px; }
+        li { margin-bottom: 3px; text-align: justify; }
+        .highlight { background-color: #EBF8FF; padding: 8px; border-left: 3px solid #2563EB; margin: 8px 0; }
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media print { body { font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .section { page-break-inside: avoid; } .item { page-break-inside: avoid; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="name">Victor Hugo F. A. Sales</div>
+        <div class="title">Engenheiro Químico | Mestrando em Engenharia de Materiais</div>
+        <div class="title">Especialista em Plasma, Adesão & Modificação Superficial</div>
+        <div class="contact">📧 vhf_sales@hotmail.com | 🔬 ORCID: 0009-0009-9941-6009 | 📍 São José dos Campos, SP</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">RESUMO PROFISSIONAL</div>
+        <p class="item-description">Engenheiro Químico com 8+ anos de experiência em pesquisa aplicada, especializado em tratamentos de superfície por plasma, adesão de revestimentos e caracterização de materiais. Mestrado em andamento em Engenharia de Materiais (UNIFESP) com foco em modificação superficial de substratos lignocelulósicos. Experiência comprovada em projetos industriais (EMBRAPII + EMBRAER) com resultados quantificáveis: aumento de 45% na adesão de tintas UV e redução de 30% na variabilidade de processos. Pensamento analítico diferenciado, comunicação técnica clara e capacidade de integração interdisciplinar entre engenharia, física quântica e fenomenologia.</p>
+    </div>
+
+    <div class="section">
+        <div class="section-title">FORMAÇÃO ACADÊMICA</div>
+        <div class="item">
+            <div class="item-title">Mestrado em Engenharia e Ciência dos Materiais</div>
+            <div class="item-subtitle">Universidade Federal de São Paulo (UNIFESP) — São José dos Campos, SP</div>
+            <div class="item-period">2024 – 2026 (previsão conclusão: novembro/2026)</div>
+            <div class="item-description"><strong>Projeto:</strong> Modificação superficial de madeira de alta densidade por plasma atmosférico visando melhorar a adesão de revestimentos industriais<br><strong>Ênfases:</strong> tratamentos de superfície, plasma frio, adesivos, substratos lignocelulósicos, caracterização físico-química</div>
+        </div>
+        <div class="item">
+            <div class="item-title">Bacharelado em Engenharia Química</div>
+            <div class="item-subtitle">Universidade do Vale do Paraíba (UNIVAP) — São José dos Campos, SP</div>
+            <div class="item-period">2011 – 2016</div>
+            <div class="item-description"><strong>Ênfases:</strong> operações unitárias, físico-química, polímeros, tratamento de resíduos, sustentabilidade<br><strong>Iniciação Científica:</strong> plasma térmico, compostos bioativos, scaffolds de hidroxiapatita, terapia fotodinâmica</div>
+        </div>
+        <div class="item">
+            <div class="item-title">Formações Complementares</div>
+            <div class="item-period">2014</div>
+            <ul>
+                <li>Química Avançada — Universidade de Kentucky (Coursera, com distinção)</li>
+                <li>Físico-Química — Universidade de Michigan (Coursera, com distinção)</li>
+                <li>Ciências Forenses — Universidade de Nanyang (Coursera, com distinção)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">EXPERIÊNCIA PROFISSIONAL</div>
+        <div class="item">
+            <div class="item-title">Bolsista de Mestrado Acadêmico — Programa de Capacitação 4.0</div>
+            <div class="item-subtitle">EMBRAPII/UNIFESP — São José dos Campos, SP</div>
+            <div class="item-period">2025 – Atual</div>
+            <ul>
+                <li>Desenvolvimento de pesquisa aplicada em tratamento de superfícies naturais com plasma frio atmosférico para aplicação de revestimentos funcionais</li>
+                <li>Condução de análises de adesão, molhabilidade e interações interfaciais aplicando modelos termodinâmicos (OWRK) e ensaios ASTM D3359</li>
+                <li>Estabelecimento de conexão direta com indústria através do modelo de inovação EMBRAPII</li>
+            </ul>
+        </div>
+        <div class="item">
+            <div class="item-title">Técnico em Pesquisas — Projeto EMBRAPII + EMBRAER</div>
+            <div class="item-subtitle">UNIFESP — São José dos Campos, SP</div>
+            <div class="item-period">2021 – 2024</div>
+            <ul>
+                <li>Aumentei a adesão de tinta UV inkjet em poliuretano aeronáutico em <strong>45%</strong> através de tratamento com plasma atmosférico tipo Jet</li>
+                <li>Caracterização de superfícies por AFM, goniometria (OWRK) e apresentação de resultados no SLAP 2024 como coautor</li>
+                <li>Redução da variabilidade de processo em <strong>30%</strong> padronizando protocolos de preparo e ensaio de superfícies</li>
+            </ul>
+        </div>
+        <div class="item">
+            <div class="item-title">Estagiário em Engenharia Química</div>
+            <div class="item-subtitle">CETESB — Companhia Ambiental do Estado de São Paulo</div>
+            <div class="item-period">2013 – 2014</div>
+            <ul>
+                <li>Apoio à fiscalização ambiental em indústrias químicas aplicando NBR 10004/2004 para classificação de resíduos</li>
+                <li>Levantamento de dados ambientais e análise de movimentação de resíduos perigosos</li>
+                <li>Colaboração em auditorias técnicas com foco em sustentabilidade e conformidade regulatória</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">PROJETOS E REALIZAÇÕES</div>
+        <div class="item">
+            <div class="item-title">Adesão de Tintas UV em Poliuretano Aeronáutico</div>
+            <div class="item-subtitle">Parceria UNIFESP, EMBRAPII, EMBRAER (2021-2024)</div>
+            <div class="item-description">Desenvolvimento de metodologia para aumentar adesão de tintas UV inkjet sobre revestimentos aeronáuticos utilizando plasma atmosférico. Resultado: 45% de aumento na adesão validado por ASTM D3359 e AFM.</div>
+        </div>
+        <div class="item">
+            <div class="item-title">Modificação Superficial de Madeira por Plasma</div>
+            <div class="item-subtitle">Projeto de Mestrado UNIFESP (2025-atual)</div>
+            <div class="item-description">Aplicação de plasma frio atmosférico em eucalipto <em>grandis</em> para melhoria da adesão de revestimentos industriais com foco em sustentabilidade.</div>
+        </div>
+        <div class="item">
+            <div class="item-title">Inertização de Resíduos por Plasma Térmico</div>
+            <div class="item-subtitle">Projeto de Pesquisa (2015)</div>
+            <div class="item-description">Conversão de resíduos perigosos (classe I) em materiais inertes (classe 2B) utilizando plasma térmico, conforme NBR 10004/2004.</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">PUBLICAÇÕES</div>
+        <div class="item">
+            <div class="item-description"><strong>Sales, V. H. F. A., et al.</strong> <em>Enhancing UV Printer Ink Adhesion onto Aeronautical Polyurethane Coating Surface via Atmospheric Plasma Treatment.</em> XVIII Simpósio Latino-Americano de Polímeros (SLAP 2024), 2024.</div>
+        </div>
+        <div class="item">
+            <div class="item-description"><strong>Sales, V. H. F. A.</strong> <em>O Nascimento do Presente: Uma Teoria Criterial e Fenomenológica dos Pontos Relacionais de Presente.</em> Teoria original em desenvolvimento sobre consciência temporal, 2024.</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">COMPETÊNCIAS TÉCNICAS</div>
+        <div class="skills-grid">
+            <div>
+                <div class="skill-category">
+                    <div class="skill-title">Técnicas de Caracterização</div>
+                    <div class="item-description">AFM, goniometria (OWRK), MEV, ensaios ASTM D3359, tensiometria, espectroscopia de absorção atômica</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-title">Plasma e Superfícies</div>
+                    <div class="item-description">Plasma atmosférico tipo Jet, tratamento de polímeros e lignocelulósicos, controle de parâmetros</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-title">Análise e Modelagem</div>
+                    <div class="item-description">Modelos termodinâmicos, planejamento experimental, análise de energia superficial</div>
+                </div>
+            </div>
+            <div>
+                <div class="skill-category">
+                    <div class="skill-title">Ferramentas Digitais</div>
+                    <div class="item-description">OriginLab, Microsoft Office (avançado), tratamento de dados científicos, relatórios técnicos</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-title">Idiomas</div>
+                    <div class="item-description">Inglês técnico avançado (leitura, escrita científica, apresentações em congressos)</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-title">Gestão de Projetos</div>
+                    <div class="item-description">Planejamento experimental, SOPs, BPL, interface com indústria</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">COMPETÊNCIAS COMPORTAMENTAIS</div>
+        <div class="highlight">
+            <strong>Pensamento Analítico Diferenciado:</strong> Capacidade de foco profundo, hiperatenção a detalhes e resolução de problemas complexos por caminhos não convencionais, desenvolvida através da neurodiversidade (autismo diagnosticado na vida adulta).
+        </div>
+        <div class="two-column">
+            <div>
+                <ul>
+                    <li><strong>Comunicação Clara:</strong> Tradução de conceitos complexos em linguagem acessível</li>
+                    <li><strong>Rigor Científico:</strong> Compromisso com dados reprodutíveis e ética acadêmica</li>
+                    <li><strong>Visão Sistêmica:</strong> Integração entre diferentes campos do saber</li>
+                </ul>
+            </div>
+            <div>
+                <ul>
+                    <li><strong>Inovação:</strong> Desenvolvimento de teorias originais e abordagens não convencionais</li>
+                    <li><strong>Colaboração:</strong> Interface eficaz entre academia e indústria</li>
+                    <li><strong>Persistência:</strong> Dedicação a projetos de longo prazo com resultados mensuráveis</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">INFORMAÇÕES ADICIONAIS</div>
+        <div class="item-description">
+            <strong>Participações em Eventos:</strong> CBPol (2021), Simpósio Forense (2014), Workshops UNIFESP (2022-2025)<br>
+            <strong>Disponibilidade:</strong> Disponível para consultorias, projetos de pesquisa aplicada e colaborações industriais<br>
+            <strong>Motivações:</strong> Integração entre ciência e aplicação prática, sustentabilidade, comunicação científica acessível
+        </div>
+    </div>
+</body>
+</html>`;
+
+            // Create a new window with the CV
+            const cvWindow = window.open('', '_blank');
+            cvWindow.document.write(cvContent);
+            cvWindow.document.close();
+            
+            // Trigger print dialog
+            setTimeout(() => {
+                cvWindow.print();
+            }, 500);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animation to cards and sections
+        document.querySelectorAll('.timeline-item, .project-card, .pillar-card, .skill-category, .movie-card, .theory-highlight').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Print functionality
+        window.addEventListener('beforeprint', function() {
+            // Pause audio before printing
+            if (isPlaying) {
+                audio.pause();
+            }
+        });
+    </script>
+</body>
+</html>
